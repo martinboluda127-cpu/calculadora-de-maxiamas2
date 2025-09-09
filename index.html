@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Detector Nutricional con IA</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #f4f4f9;
+      margin: 0;
+      padding: 2rem;
+    }
+    h1 {
+      color: #333;
+    }
+    video, canvas {
+      border: 2px solid #555;
+      border-radius: 10px;
+      margin: 1rem 0;
+      max-width: 100%;
+    }
+    button {
+      background: #007bff;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      margin: 10px;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    #resultado {
+      margin-top: 20px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #222;
+    }
+  </style>
+</head>
+<body>
+  <h1>Detector de Macronutrientes con IA</h1>
+  
+  <video id="video" autoplay playsinline width="320" height="240"></video>
+  <br>
+  <button id="capturar">📸 Tomar Foto</button>
+  <canvas id="canvas" width="320" height="240"></canvas>
+  
+  <div id="resultado">Esperando foto...</div>
+
+  <script>
+    const video = document.getElementById('video');
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    const resultado = document.getElementById('resultado');
+
+    // Inicializa cámara
+    async function initCamara() {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+        video.srcObject = stream;
+      } catch (error) {
+        alert("Error al acceder a la cámara: " + error);
+      }
+    }
+
+    // Simula predicción con IA
+    function analizarConIA() {
+      const ejemplos = [
+        "Alimento con alto contenido en grasas saturadas.",
+        "Contiene macronutrientes: proteínas, carbohidratos y grasas.",
+        "Incluye grasas trans, no recomendado en exceso.",
+        "Bajo en grasas, alto en proteínas.",
+        "Contiene carbohidratos complejos y grasas saludables."
+      ];
+      return ejemplos[Math.floor(Math.random() * ejemplos.length)];
+    }
+
+    // Captura y analiza
+    document.getElementById('capturar').addEventListener('click', () => {
+      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+      // Simulación de análisis con IA
+      const prediccion = analizarConIA();
+      resultado.textContent = "Resultado IA: " + prediccion;
+    });
+
+    initCamara();
+  </script>
+</body>
+</html>
